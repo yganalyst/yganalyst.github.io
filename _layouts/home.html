@@ -6,9 +6,7 @@ layout: default
     <img src="{{ '/assets/img/profile.jpg' | relative_url }}" alt="{{ site.author.name_ko }} 프로필 사진" width="128" height="128">
   </a>
   <div class="hero-main">
-  <button class="eyebrow cheer" type="button" aria-pressed="false"{% if site.analytics.goatcounter %} data-counter="https://{{ site.analytics.goatcounter }}.goatcounter.com/counter/cheer.json"{% endif %}{% if jekyll.environment != 'production' %} data-demo{% endif %}>
-    <span class="cheer-label">응원하기</span><span class="cheer-count" hidden></span><span class="cheer-plus" aria-hidden="true">+1</span>
-  </button>
+  {% include cheer.html class="eyebrow" %}
   <h1>{{ site.author.name_ko }}입니다.</h1>
   <p class="hero-text">생각만 하던 일들을 하나씩 해봅니다.<br>아직은 직장인이지만요.</p>
   <p class="hero-links">

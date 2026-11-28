@@ -113,10 +113,11 @@ main { flex: 1; }
 /* ---------- home ---------- */
 .eyebrow { font-family: var(--mono); font-size: 13px; color: var(--accent); margin: 0 0 12px; }
 .cheer {
-  position: relative; display: inline-flex; align-items: center; gap: 8px; margin-bottom: 14px; padding: 0;
+  position: relative; display: inline-flex; align-items: center; gap: 8px; padding: 0;
   border: 0; background: none; cursor: pointer; color: var(--accent);
   font-family: var(--font); font-size: 14px; font-weight: 500;
 }
+.eyebrow.cheer { margin-bottom: 14px; }
 .cheer::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; animation: pulse 1.6s ease-in-out infinite; }
 .cheer:hover .cheer-label { text-decoration: underline; text-underline-offset: 3px; }
 .cheer-count { font-family: var(--mono); font-size: 13px; color: var(--fg-muted); font-variant-numeric: tabular-nums; }
@@ -267,7 +268,8 @@ main { flex: 1; }
 .side-profile-photo img { display: block; width: 64px; height: 64px; border-radius: 50%; object-fit: cover; border: 1px solid var(--line); margin-bottom: 14px; }
 .side-profile p { margin: 0; }
 .side-profile-name { font-weight: 700; font-size: 15px; }
-.side-profile-role { margin-top: 2px !important; font-family: var(--mono); font-size: 12px; color: var(--fg-faint); }
+.side-profile-cheer { margin: 8px 0 0; font-size: 13px; }
+.side-profile-cheer .cheer-count { font-size: 12px; }
 .side-profile-bio { margin-top: 12px !important; font-size: 13px; line-height: 1.6; color: var(--fg-muted); }
 .side-profile-links { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 14px !important; font-size: 13px; color: var(--fg-faint); }
 @media (max-width: 1240px) { .side-profile { display: none; } }
