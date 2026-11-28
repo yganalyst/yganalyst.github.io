@@ -54,31 +54,35 @@
     }
   }
 
-  // ---------- cheer button (GoatCounter event) ----------
-  var cheer = document.querySelector('.cheer');
-  if (cheer) {
-    var countEl = cheer.querySelector('.cheer-count');
-    var labelEl = cheer.querySelector('.cheer-label');
+  // ---------- cheer buttons (GoatCounter event) ----------
+  var cheers = Array.prototype.slice.call(document.querySelectorAll('.cheer'));
+  if (cheers.length) {
+    var first = cheers[0];
+    var demo = first.hasAttribute('data-demo');
     var today = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
     var store = function (k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } };
-    var fmt = function (n) { return n.toLocaleString('en-US'); };
     var count = null;
     var render = function () {
       if (count === null) return;
-      countEl.textContent = fmt(count);
-      countEl.hidden = false;
+      cheers.forEach(function (b) {
+        var c = b.querySelector('.cheer-count');
+        c.textContent = count.toLocaleString('en-US');
+        c.hidden = false;
+      });
     };
     var markDone = function () {
-      cheer.setAttribute('aria-pressed', 'true');
-      labelEl.textContent = '응원 고마워요';
+      cheers.forEach(function (b) {
+        b.setAttribute('aria-pressed', 'true');
+        b.querySelector('.cheer-label').textContent = '응원 고마워요';
+      });
     };
     if (store('cheer-day') === today) markDone();
 
     var shown = +(store('cheer-shown') || 0);
-    if (cheer.hasAttribute('data-demo')) {
+    if (demo) {
       count = Math.max(128, shown); render();
-    } else if (cheer.dataset.counter) {
-      fetch(cheer.dataset.counter)
+    } else if (first.dataset.counter) {
+      fetch(first.dataset.counter)
         .then(function (r) {
           if (r.status === 404) return { count: '0' };
           if (!r.ok) throw new Error(r.status);
@@ -88,15 +92,17 @@
         .catch(function () {});
     }
 
-    cheer.addEventListener('click', function () {
-      if (cheer.getAttribute('aria-pressed') === 'true') return;
-      if (!cheer.hasAttribute('data-demo') && window.goatcounter && window.goatcounter.count) {
-        window.goatcounter.count({ path: 'cheer', title: '응원하기', event: true });
-      }
-      if (count !== null) { count += 1; store('cheer-shown', String(count)); render(); }
-      store('cheer-day', today);
-      cheer.classList.remove('pop'); void cheer.offsetWidth; cheer.classList.add('pop');
-      markDone();
+    cheers.forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (b.getAttribute('aria-pressed') === 'true') return;
+        if (!demo && window.goatcounter && window.goatcounter.count) {
+          window.goatcounter.count({ path: 'cheer', title: '응원하기', event: true });
+        }
+        if (count !== null) { count += 1; store('cheer-shown', String(count)); render(); }
+        store('cheer-day', today);
+        b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop');
+        markDone();
+      });
     });
   }
 

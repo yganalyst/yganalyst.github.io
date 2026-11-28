@@ -1,0 +1,3 @@
+<button class="cheer{% if include.class %} {{ include.class }}{% endif %}" type="button" aria-pressed="false"{% if site.analytics.goatcounter %} data-counter="https://{{ site.analytics.goatcounter }}.goatcounter.com/counter/cheer.json"{% endif %}{% if jekyll.environment != 'production' %} data-demo{% endif %}>
+    <span class="cheer-label">응원하기</span><span class="cheer-count" hidden></span><span class="cheer-plus" aria-hidden="true">+1</span>
+  </button>
