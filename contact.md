@@ -6,7 +6,7 @@ permalink: /contact/
 {%- assign action = site.contact.form_action | default: "" | strip -%}
 <form class="contact-form" id="contact-form" action="{{ action }}" method="POST"{% if action.size == 0 %} data-disabled{% endif %}>
   <label>
-    <span>요즘 하는 생각 털어놓기</span>
+    <span>요즘 하는 생각 남기기</span>
     <textarea name="message" rows="7" required maxlength="4000" placeholder="ex) 10년 뒤엔 어떻게 살고 있을까?"></textarea>
   </label>
   <label>
